@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The End of History</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- INTRO SCREEN -->
+    <div id="screen-intro" class="screen active">
+      <div class="intro-bg">
+        <div class="intro-content">
+          <h1 class="intro-title">The End of History</h1>
+          <p class="intro-subtitle">A World-Order Simulator</p>
+          <div class="intro-text">
+            <p>You begin in 1800 as a young United States. Each year, history presents you with a choice. You may build through trade, reform, diplomacy, industry, war, or isolation.</p>
+            <p>But the world order rewards more than power. To rise, you must prove that your state can govern, cooperate, defend itself, enrich its citizens, and shape a stable international system.</p>
+            <p>Your goal is to reach <strong>Tier 5</strong>: the highest rank in the world order. But reaching the top is not enough. You must stay there, cultivate allies, raise prosperity, and prevent rival powers from overturning the system.</p>
+            <p><strong>China</strong> will emerge as your great competitor. The question is whether history ends in stable meritocracy — or begins again in domination.</p>
+          </div>
+          <div class="intro-stats-preview">
+            <div class="intro-stat-item">
+              <div class="intro-stat-icon">💰</div>
+              <div class="intro-stat-label">Economy</div>
+            </div>
+            <div class="intro-stat-item">
+              <div class="intro-stat-icon">⚔️</div>
+              <div class="intro-stat-label">Military</div>
+            </div>
+            <div class="intro-stat-item">
+              <div class="intro-stat-icon">🤝</div>
+              <div class="intro-stat-label">Diplomacy</div>
+            </div>
+            <div class="intro-stat-item">
+              <div class="intro-stat-icon">⚖️</div>
+              <div class="intro-stat-label">Legitimacy</div>
+            </div>
+            <div class="intro-stat-item">
+              <div class="intro-stat-icon">🏛️</div>
+              <div class="intro-stat-label">Institutions</div>
+            </div>
+            <div class="intro-stat-item">
+              <div class="intro-stat-icon">🌍</div>
+              <div class="intro-stat-label">World Order</div>
+            </div>
+          </div>
+          <button id="btn-begin" class="btn btn-gold">Begin — 1800</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN GAME SCREEN -->
+    <div id="screen-game" class="screen">
+
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="topbar-flag">🇺🇸</span>
+          <span class="topbar-nation">United States</span>
+          <span id="topbar-tier" class="tier-badge tier-1">Tier 1</span>
+        </div>
+        <div class="topbar-center">
+          <span id="topbar-year" class="topbar-year">1800</span>
+        </div>
+        <div class="topbar-right">
+          <button id="btn-skill-tree" class="btn btn-sm">Skill Tree</button>
+          <button id="btn-norms" class="btn btn-sm">Norms</button>
+          <button id="btn-rankings" class="btn btn-sm">World</button>
+        </div>
+      </header>
+
+      <!-- MAIN LAYOUT -->
+      <div class="game-layout">
+
+        <!-- LEFT: GLOBE / MAP -->
+        <div class="globe-panel">
+          <div id="globe-container" class="globe-wrapper">
+            <canvas id="globe-canvas"></canvas>
+            <div id="globe-overlay" class="globe-overlay">
+              <div id="globe-info"></div>
+            </div>
+          </div>
+          <!-- Mini stats under globe -->
+          <div id="mini-stats" class="mini-stats"></div>
+        </div>
+
+        <!-- CENTER: EVENT / TURN PANEL -->
+        <div class="center-panel">
+          <div id="event-panel" class="event-panel">
+            <div id="event-era" class="event-era"></div>
+            <h2 id="event-title" class="event-title"></h2>
+            <p id="event-desc" class="event-desc"></p>
+            <div id="event-options" class="event-options"></div>
+            <button id="btn-enact" class="btn btn-gold btn-enact" disabled>Enact Policy</button>
+          </div>
+
+          <!-- TURN REPORT (shown after enacting) -->
+          <div id="report-panel" class="report-panel hidden">
+            <h2 class="report-title">Year Report — <span id="report-year"></span></h2>
+            <div id="report-content"></div>
+            <div id="report-reactions"></div>
+            <button id="btn-next-year" class="btn btn-gold">Next Year →</button>
+          </div>
+        </div>
+
+        <!-- RIGHT: NATION DASHBOARD -->
+        <div class="dashboard-panel">
+          <h3 class="panel-heading">National Dashboard</h3>
+          <div id="dashboard-stats" class="dashboard-stats"></div>
+
+          <h3 class="panel-heading">Relations</h3>
+          <div id="dashboard-relations" class="dashboard-relations"></div>
+
+          <h3 class="panel-heading">Unlocked Norms</h3>
+          <div id="dashboard-norms" class="dashboard-norms"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: SKILL TREE -->
+    <div id="modal-skill-tree" class="modal hidden">
+      <div class="modal-content modal-large">
+        <div class="modal-header">
+          <h2>Skill Tree</h2>
+          <button class="modal-close" data-modal="modal-skill-tree">&times;</button>
+        </div>
+        <div id="skill-tree-body" class="modal-body skill-tree-grid"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: NORMS -->
+    <div id="modal-norms" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>International Norms</h2>
+          <button class="modal-close" data-modal="modal-norms">&times;</button>
+        </div>
+        <div id="norms-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: WORLD RANKINGS -->
+    <div id="modal-rankings" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>World Powers</h2>
+          <button class="modal-close" data-modal="modal-rankings">&times;</button>
+        </div>
+        <div id="rankings-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: TIER CHANGE -->
+    <div id="modal-tier-change" class="modal hidden">
+      <div class="modal-content modal-tier-change">
+        <div id="tier-change-content"></div>
+        <button class="btn btn-gold" id="btn-tier-ok">Continue</button>
+      </div>
+    </div>
+
+    <!-- MODAL: NORM UNLOCK -->
+    <div id="modal-norm-unlock" class="modal hidden">
+      <div class="modal-content modal-norm-unlock">
+        <div id="norm-unlock-content"></div>
+        <button class="btn btn-gold" id="btn-norm-ok">Continue</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/globe.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
