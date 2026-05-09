@@ -6,7 +6,7 @@ The title references Francis Fukuyama's *The End of History*. The game's premise
 
 ## Play
 
-**[Play online](https://eliasnaess.github.io/the-end-of-history/game/)** (GitHub Pages)
+**[Play online](https://eliasnaess.github.io/The-end-of-history/game/)** (GitHub Pages)
 
 Or run locally — just open `game/index.html` in any browser. No build tools or dependencies required.
 
